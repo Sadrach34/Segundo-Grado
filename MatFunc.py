@@ -39,6 +39,9 @@ def graficar():
             print("No se puede graficar: a=0 no es una ecuacion cuadratica")
             return
         
+        # Limpiar la gráfica anterior
+        ax.clear()
+        
         # Crear rango de valores x
         x = np.linspace(-10, 10, 400)
         y = var_a * x**2 + var_b * x + var_c
@@ -64,9 +67,10 @@ def graficar():
         ax.legend()
         
         # Mostrar dentro de la ventana Tkinter
-        canvas = FigureCanvasTkAgg(fig, master=frame_grafica)  
+        if canvas is None:
+            canvas = FigureCanvasTkAgg(fig, master=frame_grafica)  
+            canvas.get_tk_widget().pack(fill="both", expand=True)
         canvas.draw()
-        canvas.get_tk_widget().pack(fill="both", expand=True)
         
     except:
         print("Por favor ingrese valores numericos en a, b y c.")
